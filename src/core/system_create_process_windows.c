@@ -70,17 +70,42 @@ SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[])
 
 SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryName, char* a_commandLine)
 {
+    char* binaryNameInner = CPPUTILS_NULL;
+    const char* binaryName = a_binaryName;
 	BOOL bCrtPrcRet;
 	TSystemProcessHandlePtr pReturn = CPPUTILS_STATIC_CAST(TSystemProcessHandlePtr,(malloc(sizeof(struct SSystemProcessHandle))));
 	if (!pReturn) {
 		return CPPUTILS_NULL;
 	}
 
+    if (a_binaryName && ((a_binaryName[0] == '"') || ((a_binaryName[0] == '\'')))) {
+        size_t strLen, indToCheck;
+        binaryNameInner = _strdup(a_binaryName + 1);
+        if (!binaryNameInner) {
+            free(pReturn);
+            return CPPUTILS_NULL;
+        }
+        strLen = strlen(binaryNameInner);
+        for (; ; --strLen) {
+            if (strLen > 0) {
+                indToCheck = strLen - 1;
+                if ((binaryNameInner[indToCheck] == '"') || ((binaryNameInner[indToCheck] == '\''))) {
+                    binaryNameInner[indToCheck] = 0;
+                    break;
+                }  //  if ((binaryNameInner[indToCheck] == '"') || ((binaryNameInner[indToCheck] == '\''))) {
+            }  //  if (strLen > 0) {
+            else {
+                break;
+            }
+        }  //  for (; ; --strLen) {
+        binaryName = binaryNameInner;
+    }  //  if (a_binaryName && ((a_binaryName[0] == '"') || ((a_binaryName[0] == '\'')))) {
+
 	ZeroMemory(&(pReturn->startupInfo), sizeof(STARTUPINFOA));
 	pReturn->startupInfo.wShowWindow = SW_SHOWNOACTIVATE;
 
 	bCrtPrcRet = CreateProcessA(
-		a_binaryName,
+        binaryName,
 		a_commandLine,
 		CPPUTILS_NULL,
 		CPPUTILS_NULL,
@@ -91,6 +116,8 @@ SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryN
 		&(pReturn->startupInfo),
 		&(pReturn->procInfo)
 	);
+
+    free(binaryNameInner);
 
 	if (!bCrtPrcRet) {
 		free(pReturn);
