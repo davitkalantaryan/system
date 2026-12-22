@@ -33,8 +33,7 @@ struct CPPUTILS_DLL_PRIVATE SSystemProcessHandle{
 };
 
 
-static inline void ClearArgvInline(char** a_argv)
-{
+static inline void ClearArgvInline(char** a_argv) CPPUTILS_NOEXCEPT {
     if(a_argv){
         free(a_argv[0]);
         free(a_argv);
@@ -42,15 +41,13 @@ static inline void ClearArgvInline(char** a_argv)
 }
 
 
-static inline void ClearProcessHandleata(TSystemProcessHandlePtr a_procHandle)
-{
+static inline void ClearProcessHandleata(TSystemProcessHandlePtr a_procHandle) CPPUTILS_NOEXCEPT {
     ClearArgvInline(a_procHandle->ppcArgv);
     free(a_procHandle);
 }
 
 
-static inline TSystemProcessHandlePtr CreatProcessInine(TSystemProcessHandlePtr a_procHandle, char* a_argv[])
-{
+static inline TSystemProcessHandlePtr CreatProcessInine(TSystemProcessHandlePtr a_procHandle, char* a_argv[]) CPPUTILS_NOEXCEPT {
     char** ppcArgv = a_procHandle->ppcArgv;
 
     a_procHandle->pid = CPPUTILS_STATIC_CAST(int32_t,fork());
@@ -73,7 +70,7 @@ static inline TSystemProcessHandlePtr CreatProcessInine(TSystemProcessHandlePtr 
 }
 
 
-SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[])
+SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[]) CPPUTILS_NOEXCEPT
 {
     TSystemProcessHandlePtr pReturn = CPPUTILS_STATIC_CAST(TSystemProcessHandlePtr,malloc(sizeof(struct SSystemProcessHandle)));
     if(!pReturn){
@@ -84,7 +81,7 @@ SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[])
 }
 
 
-SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryName, char* a_commandLine)
+SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryName, char* a_commandLine) CPPUTILS_NOEXCEPT
 {
     static const char* scpcWhiteSymbols = " \t\n";
     char** pcAllocTmp;
@@ -136,7 +133,7 @@ SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryN
 }
 
 
-SYSTEM_EXPORT void SystemWaitAndClearProcess(TSystemProcessHandlePtr a_procHandle, int* a_pProcessExitCode)
+SYSTEM_EXPORT void SystemWaitAndClearProcess(TSystemProcessHandlePtr a_procHandle, int* a_pProcessExitCode) CPPUTILS_NOEXCEPT
 {
     int status;
     const pid_t chP = (pid_t)a_procHandle->pid;

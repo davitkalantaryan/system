@@ -19,9 +19,9 @@ CPPUTILS_BEGIN_C
 struct SSystemProcessHandle;
 typedef struct SSystemProcessHandle* TSystemProcessHandlePtr;
 
-SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[]);
-SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryName, char* a_commandLine);
-SYSTEM_EXPORT void SystemWaitAndClearProcess(TSystemProcessHandlePtr a_procHandle, int* a_pProcessExitCode);
+SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[]) CPPUTILS_NOEXCEPT;
+SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryName, char* a_commandLine) CPPUTILS_NOEXCEPT;
+SYSTEM_EXPORT void SystemWaitAndClearProcess(TSystemProcessHandlePtr a_procHandle, int* a_pProcessExitCode) CPPUTILS_NOEXCEPT;
 
 
 
