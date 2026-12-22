@@ -30,7 +30,7 @@ struct CPPUTILS_DLL_PRIVATE SSystemProcessHandle{
 
 
 
-SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[])
+SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[]) CPPUTILS_NOEXCEPT
 {
 	TSystemProcessHandlePtr pReturn;
 	size_t unAllocTotalSize = 0;
@@ -68,7 +68,7 @@ SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessU(char* a_argv[])
 }
 
 
-SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryName, char* a_commandLine)
+SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryName, char* a_commandLine) CPPUTILS_NOEXCEPT
 {
     char* binaryNameInner = CPPUTILS_NULL;
     const char* binaryName = a_binaryName;
@@ -128,7 +128,7 @@ SYSTEM_EXPORT TSystemProcessHandlePtr SystemCreateProcessW(const char* a_binaryN
 }
 
 
-SYSTEM_EXPORT void SystemWaitAndClearProcess(TSystemProcessHandlePtr a_procHandle, int* a_pProcessExitCode)
+SYSTEM_EXPORT void SystemWaitAndClearProcess(TSystemProcessHandlePtr a_procHandle, int* a_pProcessExitCode) CPPUTILS_NOEXCEPT
 {
 	WaitForSingleObject(a_procHandle->procInfo.hProcess,INFINITE);
 	if (a_pProcessExitCode) {
